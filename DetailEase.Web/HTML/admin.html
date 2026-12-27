@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Portal | DetailEase</title>
+
+    <link rel="stylesheet" href="../CSS/style.css">
+
+    <style>
+        .admin-dashboard {
+            width: 90%;
+            max-width: 1250px;
+            margin: 40px auto;
+        }
+
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 35px;
+        }
+
+        .admin-stat {
+            background: #202327;
+            border: 1px solid #34383d;
+            border-radius: 10px;
+            padding: 25px;
+        }
+
+        .admin-stat h3 {
+            color: #aaa;
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+
+        .admin-stat p {
+            color: white;
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .booking-table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            background: #202327;
+            border: 1px solid #34383d;
+            border-radius: 10px;
+            padding: 15px;
+        }
+
+        .booking-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1150px;
+            color: #eee;
+        }
+
+        .booking-table th,
+        .booking-table td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #393d42;
+            font-size: 14px;
+        }
+
+        .booking-table th {
+            color: #d6a1a9;
+            background: #191b1e;
+        }
+
+        .booking-table td {
+            color: #ccc;
+        }
+
+        .status-label {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 15px;
+            background: #59451b;
+            color: #ffe2a0;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .status-label.confirmed {
+            background: #183b59;
+            color: #b8dcff;
+        }
+
+        .status-label.completed {
+            background: #174b32;
+            color: #b8f0ce;
+        }
+
+        .status-label.cancelled {
+            background: #571e27;
+            color: #ffc0c9;
+        }
+
+        .status-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            min-width: 125px;
+        }
+
+        .status-select {
+            background: #191b1e;
+            color: white;
+            border: 1px solid #555;
+            border-radius: 5px;
+            padding: 8px;
+            width: 100%;
+        }
+
+        .update-status-button {
+            background: #650D1B;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 8px 12px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .update-status-button:hover {
+            background: #92172c;
+        }
+
+        .update-status-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .admin-message {
+            color: #ccc;
+            padding: 20px 5px;
+        }
+
+        .admin-error {
+            color: #ff9aa8;
+        }
+
+        .admin-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .refresh-button {
+            padding: 11px 20px;
+            border: none;
+            border-radius: 5px;
+            background: #650D1B;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .refresh-button:hover {
+            background: #92172c;
+        }
+
+        .admin-login-note {
+            color: #aaa;
+            margin: 15px 0;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        @media(max-width: 700px) {
+            .admin-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <a class="logo" href="index.html">DETAIL<span>EASE</span></a>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="user.html">User Portal</a>
+        <a href="booking.html">Booking</a>
+        <a href="admin.html">Admin</a>
+    </nav>
+
+    <a class="nav-button" href="booking.html">Book Now</a>
+</header>
+
+<main>
+
+    <section class="page-hero">
+        <p class="eyebrow">MANAGEMENT ACCESS</p>
+        <h1>Admin Portal</h1>
+        <p>Manage and monitor the DetailEase service platform.</p>
+    </section>
+
+    <!-- ADMIN DEMO ACCESS -->
+
+    <section class="section" id="adminLoginSection">
+
+        <form id="adminLoginForm" class="form-card narrow-form">
+
+            <h2>Administrator Access</h2>
+
+            <p class="admin-login-note">
+                This is a demonstration access screen.
+                Administrator credentials are not yet verified by the backend.
+            </p>
+
+            <label for="adminEmail">Admin Email</label>
+            <input
+                id="adminEmail"
+                type="email"
+                placeholder="Enter admin email"
+                required
+            >
+
+            <label for="adminPassword">Password</label>
+            <input
+                id="adminPassword"
+                type="password"
+                placeholder="Enter password"
+                required
+            >
+
+            <button type="submit" class="button">
+                Open Admin Dashboard
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- ADMIN DASHBOARD -->
+
+    <section class="admin-dashboard" id="adminDashboard" hidden>
+
+        <div class="admin-actions">
+
+            <div>
+                <h2>Booking Management</h2>
+                <p class="admin-message">
+                    View customer appointments and manage booking statuses.
+                </p>
+            </div>
+
+            <button
+                type="button"
+                class="refresh-button"
+                id="refreshBookings">
+                Refresh Bookings
+            </button>
+
+        </div>
+
+        <!-- STATISTICS -->
+
+        <div class="admin-stats">
+
+            <div class="admin-stat">
+                <h3>Total Bookings</h3>
+                <p id="adminTotalBookings">0</p>
+            </div>
+
+            <div class="admin-stat">
+                <h3>Pending Bookings</h3>
+                <p id="adminPendingBookings">0</p>
+            </div>
+
+            <div class="admin-stat">
+                <h3>Completed Bookings</h3>
+                <p id="adminCompletedBookings">0</p>
+            </div>
+
+        </div>
+
+        <!-- BOOKINGS TABLE -->
+
+        <div class="booking-table-wrapper">
+
+            <table class="booking-table">
+
+                <thead>
+                    <tr>
+                        <th>Booking ID</th>
+                        <th>Customer</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Vehicle</th>
+                        <th>Services</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th>Manage Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="adminBookingsTable">
+
+                    <tr>
+                        <td colspan="11" class="admin-message">
+                            Booking information will appear here.
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <p id="adminMessage" class="admin-message"></p>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 DetailEase. All rights reserved.</p>
+</footer>
+
+<script>
+
+    // ==========================================
+    // API CONFIGURATION
+    // ==========================================
+
+    const API_BASE = "http://localhost:5000/api";
+
+    const ALLOWED_STATUSES = [
+        "Pending",
+        "Confirmed",
+        "Completed",
+        "Cancelled"
+    ];
+
+    // ==========================================
+    // ELEMENTS
+    // ==========================================
+
+    const adminLoginForm =
+        document.getElementById("adminLoginForm");
+
+    const adminLoginSection =
+        document.getElementById("adminLoginSection");
+
+    const adminDashboard =
+        document.getElementById("adminDashboard");
+
+    const adminBookingsTable =
+        document.getElementById("adminBookingsTable");
+
+    const adminMessage =
+        document.getElementById("adminMessage");
+
+    // ==========================================
+    // FORMAT AMOUNT
+    // ==========================================
+
+    function formatAmount(amount) {
+
+        if (amount === null || amount === undefined) {
+            return "N/A";
+        }
+
+        return "PKR " +
+            Number(amount).toLocaleString("en-PK");
+    }
+
+    // ==========================================
+    // FORMAT DATE
+    // ==========================================
+
+    function formatDate(dateValue) {
+
+        if (!dateValue) return "N/A";
+
+        const date = new Date(dateValue);
+
+        if (Number.isNaN(date.getTime())) {
+            return String(dateValue);
+        }
+
+        return date.toLocaleDateString("en-PK", {
+            day: "numeric",
+            month: "short",
+            year: "numeric"
+        });
+    }
+
+    // ==========================================
+    // CREATE SAFE TABLE CELL
+    // ==========================================
+
+    function createCell(value) {
+
+        const cell = document.createElement("td");
+
+        cell.textContent =
+            value === null || value === undefined || value === ""
+                ? "N/A"
+                : String(value);
+
+        return cell;
+    }
+
+    // ==========================================
+    // GET SERVICE NAMES
+    // ==========================================
+
+    function getServices(booking) {
+
+        const services =
+            booking.services ||
+            booking.serviceNames ||
+            booking.selectedServices ||
+            [];
+
+        if (typeof services === "string") {
+            return services;
+        }
+
+        if (!Array.isArray(services) || services.length === 0) {
+            return "N/A";
+        }
+
+        return services.map(function(service) {
+
+            if (typeof service === "string") {
+                return service;
+            }
+
+            return service.serviceName ||
+                service.name ||
+                "Service";
+
+        }).join(", ");
+    }
+
+    // ==========================================
+    // CREATE STATUS LABEL
+    // ==========================================
+
+    function createStatusLabel(status) {
+
+        const label = document.createElement("span");
+
+        label.textContent = status;
+
+        label.className = "status-label";
+
+        label.classList.add(
+            String(status).toLowerCase()
+        );
+
+        return label;
+    }
+
+    // ==========================================
+    // UPDATE BOOKING STATUS
+    // ==========================================
+
+    async function updateBookingStatus(
+        bookingId,
+        selectedStatus,
+        button
+    ) {
+
+        if (!ALLOWED_STATUSES.includes(selectedStatus)) {
+            alert("Please select a valid booking status.");
+            return;
+        }
+
+        const confirmed = confirm(
+            `Change booking #${bookingId} status to ${selectedStatus}?`
+        );
+
+        if (!confirmed) return;
+
+        button.disabled = true;
+        button.textContent = "Updating...";
+
+        adminMessage.textContent =
+            `Updating booking #${bookingId}...`;
+
+        try {
+
+            const response = await fetch(
+                `${API_BASE}/Booking/${bookingId}/status`,
+                {
+                    method: "PUT",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        status: selectedStatus
+                    })
+                }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok) {
+
+                throw new Error(
+                    result.message ||
+                    "Could not update booking status."
+                );
+            }
+
+            alert(
+                `Booking #${bookingId} updated to ${result.status}.`
+            );
+
+            // Reload table and statistics from database.
+            await loadAdminBookings();
+
+        } catch (error) {
+
+            console.error("Status update error:", error);
+
+            adminMessage.textContent = error.message;
+            adminMessage.className =
+                "admin-message admin-error";
+
+            button.disabled = false;
+            button.textContent = "Update";
+
+        }
+    }
+
+    // ==========================================
+    // CREATE BOOKING TABLE ROW
+    // ==========================================
+
+    function createBookingRow(booking) {
+
+        const row = document.createElement("tr");
+
+        const vehicle =
+            booking.carMake && booking.carModel
+                ? `${booking.carMake} ${booking.carModel}`
+                : booking.vehicle ||
+                  "N/A";
+
+        const bookingId =
+            booking.bookingId ??
+            booking.id ??
+            "N/A";
+
+        const customerName =
+            booking.customerName ||
+            booking.fullName ||
+            booking.name ||
+            "N/A";
+
+        const email =
+            booking.email ||
+            booking.customerEmail ||
+            "N/A";
+
+        const phone =
+            booking.phone ||
+            booking.customerPhone ||
+            "N/A";
+
+        const date =
+            booking.date ||
+            booking.bookingDate ||
+            booking.slotDate;
+
+        const time =
+            booking.time ||
+            booking.bookingTime ||
+            booking.startTime;
+
+        const amount =
+            booking.totalAmount ??
+            booking.total ??
+            booking.amount;
+
+        const status =
+            booking.status || "Pending";
+
+        row.appendChild(createCell(bookingId));
+        row.appendChild(createCell(customerName));
+        row.appendChild(createCell(email));
+        row.appendChild(createCell(phone));
+        row.appendChild(createCell(vehicle));
+        row.appendChild(createCell(getServices(booking)));
+        row.appendChild(createCell(formatDate(date)));
+        row.appendChild(createCell(time || "N/A"));
+        row.appendChild(createCell(formatAmount(amount)));
+
+        // CURRENT STATUS
+
+        const statusCell = document.createElement("td");
+
+        statusCell.appendChild(
+            createStatusLabel(status)
+        );
+
+        row.appendChild(statusCell);
+
+        // STATUS MANAGEMENT
+
+        const manageCell = document.createElement("td");
+
+        const controls = document.createElement("div");
+        controls.className = "status-controls";
+
+        const select = document.createElement("select");
+        select.className = "status-select";
+        select.setAttribute(
+            "aria-label",
+            `Change status for booking ${bookingId}`
+        );
+
+        ALLOWED_STATUSES.forEach(function(optionValue) {
+
+            const option = document.createElement("option");
+
+            option.value = optionValue;
+            option.textContent = optionValue;
+
+            select.appendChild(option);
+
+        });
+
+        const currentStatus = ALLOWED_STATUSES.find(
+            item => item.toLowerCase() ===
+                String(status).toLowerCase()
+        );
+
+        select.value = currentStatus || "Pending";
+
+        const updateButton = document.createElement("button");
+
+        updateButton.type = "button";
+        updateButton.className = "update-status-button";
+        updateButton.textContent = "Update";
+
+        updateButton.addEventListener("click", function() {
+
+            if (bookingId === "N/A") return;
+
+            updateBookingStatus(
+                bookingId,
+                select.value,
+                updateButton
+            );
+
+        });
+
+        controls.appendChild(select);
+        controls.appendChild(updateButton);
+
+        manageCell.appendChild(controls);
+        row.appendChild(manageCell);
+
+        return row;
+    }
+
+    // ==========================================
+    // LOAD ALL BOOKINGS FROM BACKEND
+    // ==========================================
+
+    async function loadAdminBookings() {
+
+        adminMessage.textContent = "Loading bookings...";
+        adminMessage.className = "admin-message";
+
+        adminBookingsTable.replaceChildren();
+
+        try {
+
+            const response = await fetch(
+                `${API_BASE}/Booking`
+            );
+
+            const responseText = await response.text();
+
+            let result = {};
+
+            try {
+                result = responseText
+                    ? JSON.parse(responseText)
+                    : {};
+            } catch {
+                result = { message: responseText };
+            }
+
+            if (!response.ok) {
+
+                throw new Error(
+                    result.message ||
+                    result.title ||
+                    "Could not load bookings."
+                );
+            }
+
+            const bookings = Array.isArray(result)
+                ? result
+                : result.bookings || [];
+
+            // CALCULATE STATISTICS
+
+            const total = bookings.length;
+
+            const pending = bookings.filter(function(booking) {
+
+                return String(booking.status || "Pending")
+                    .toLowerCase() === "pending";
+
+            }).length;
+
+            const completed = bookings.filter(function(booking) {
+
+                return String(booking.status || "")
+                    .toLowerCase() === "completed";
+
+            }).length;
+
+            document.getElementById("adminTotalBookings")
+                .textContent = total;
+
+            document.getElementById("adminPendingBookings")
+                .textContent = pending;
+
+            document.getElementById("adminCompletedBookings")
+                .textContent = completed;
+
+            // EMPTY STATE
+
+            if (bookings.length === 0) {
+
+                const row = document.createElement("tr");
+
+                const cell = document.createElement("td");
+
+                cell.colSpan = 11;
+
+                cell.textContent =
+                    "No customer bookings are available yet.";
+
+                row.appendChild(cell);
+
+                adminBookingsTable.appendChild(row);
+
+                adminMessage.textContent =
+                    "No bookings found.";
+
+                return;
+            }
+
+            // DISPLAY BOOKINGS
+
+            bookings.forEach(function(booking) {
+
+                adminBookingsTable.appendChild(
+                    createBookingRow(booking)
+                );
+
+            });
+
+            adminMessage.textContent =
+                `Successfully loaded ${total} booking(s).`;
+
+        } catch (error) {
+
+            console.error("Admin booking error:", error);
+
+            adminBookingsTable.replaceChildren();
+
+            const row = document.createElement("tr");
+
+            const cell = document.createElement("td");
+
+            cell.colSpan = 11;
+            cell.className = "admin-error";
+
+            cell.textContent =
+                "Could not load bookings. Check that the backend is running.";
+
+            row.appendChild(cell);
+
+            adminBookingsTable.appendChild(row);
+
+            adminMessage.textContent = error.message;
+
+            adminMessage.className =
+                "admin-message admin-error";
+        }
+    }
+
+    // ==========================================
+    // DEMO ADMIN ACCESS
+    // ==========================================
+
+    adminLoginForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const email =
+            document.getElementById("adminEmail").value.trim();
+
+        const password =
+            document.getElementById("adminPassword").value;
+
+        if (!email || !password) {
+
+            alert("Please enter your email and password.");
+
+            return;
+        }
+
+        // Demo gate only; not real authentication.
+
+        adminLoginSection.hidden = true;
+
+        adminDashboard.hidden = false;
+
+        loadAdminBookings();
+
+    });
+
+    // ==========================================
+    // REFRESH BOOKINGS
+    // ==========================================
+
+    document.getElementById("refreshBookings")
+        .addEventListener("click", loadAdminBookings);
+
+</script>
+
+</body>
+</html>

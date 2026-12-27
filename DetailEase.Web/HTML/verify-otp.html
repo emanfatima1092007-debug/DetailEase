@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Email Verification | DetailEase</title>
+
+    <link rel="stylesheet" href="../CSS/style.css">
+    <script src="../JavaScript/script.js" defer></script>
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <a class="logo" href="index.html">
+        DETAIL<span>EASE</span>
+    </a>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="user.html">User Portal</a>
+    </nav>
+
+</header>
+
+<main>
+
+    <section class="page-hero">
+
+        <p class="eyebrow">SECURE YOUR ACCOUNT</p>
+
+        <h1>Email Verification</h1>
+
+        <p>
+            Verify your email address to complete your DetailEase registration.
+        </p>
+
+    </section>
+
+    <section class="section auth-grid">
+
+        <form id="otpForm" class="form-card">
+
+            <h2>Verify Your Email</h2>
+
+            <p>
+                We have sent a six-digit verification code to:
+            </p>
+
+            <p id="otpEmail"></p>
+
+            <label for="otpInput">Enter Verification Code</label>
+
+            <input
+                type="text"
+                id="otpInput"
+                placeholder="Enter 6-digit OTP"
+                maxlength="6"
+                inputmode="numeric"
+                pattern="[0-9]{6}"
+                autocomplete="one-time-code"
+                required
+            >
+
+            <button type="submit" class="button">
+                Verify OTP
+            </button>
+
+            <p id="otpMessage" role="status"></p>
+
+            <button
+                type="button"
+                id="resendOtp"
+                class="button"
+                disabled
+            >
+                Resend OTP (60s)
+            </button>
+
+        </form>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 DetailEase. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

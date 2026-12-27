@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking | DetailEase</title>
+    <link rel="stylesheet" href="../CSS/style.css">
+    <script src="../JavaScript/script.js" defer></script>
+</head>
+<body>
+
+<header class="navbar">
+    <a class="logo" href="index.html">DETAIL<span>EASE</span></a>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="user.html">User Portal</a>
+        <a href="booking.html">Booking</a>
+        <a href="admin.html">Admin</a>
+    </nav>
+    <a class="nav-button" href="booking.html">Book Now</a>
+</header>
+
+<main>
+    <section class="page-hero">
+        <p class="eyebrow">RESERVE YOUR EXPERIENCE</p>
+        <h1>Book an Appointment</h1>
+        <p>Choose your service and preferred booking method.</p>
+    </section>
+
+    <section class="section">
+        <form id="bookingForm" class="form-card">
+
+            <h2>Customer Information</h2>
+
+            <label for="customerName">Full Name</label>
+            <input id="customerName" type="text" required>
+
+            <label for="customerEmail">Email Address</label>
+            <input id="customerEmail" type="email" required>
+
+            <label for="customerPhone">Phone Number</label>
+            <input id="customerPhone" type="tel" required>
+
+            <h2>Vehicle Information</h2>
+
+            <label for="carMake">Car Make</label>
+            <input id="carMake" type="text" placeholder="e.g. Porsche" required>
+
+            <label for="carModel">Car Model</label>
+            <input id="carModel" type="text" placeholder="e.g. 911 Carrera" required>
+
+            <label for="carRegistration">Registration Number</label>
+            <input id="carRegistration" type="text" required>
+
+            <h2>Service Details</h2>
+
+            <label for="bookingService">Select Service</label>
+            <select id="bookingService" required>
+                <option value="">Choose a service</option>
+                <option>PPF</option>
+                <option>Ceramic Coating</option>
+                <option>Exterior Detailing</option>
+                <option>Interior Deep Cleaning</option>
+                <option>Paint Correction</option>
+                <option>Car Polishing</option>
+                <option>Premium Car Wash</option>
+                <option>Engine Bay Cleaning</option>
+                <option>Headlight Restoration</option>
+                <option>Rim & Alloy Detailing</option>
+                <option>Window Tinting</option>
+                <option>Leather Conditioning</option>
+                <option>Scratch Treatment</option>
+                <option>Glass Treatment</option>
+                <option>Tyre Cleaning & Dressing</option>
+                <option>Custom Package</option>
+            </select>
+
+            <label for="bookingDate">Preferred Date</label>
+            <input id="bookingDate" type="date" required>
+
+            <label for="bookingTime">Preferred Time</label>
+            <select id="bookingTime" required>
+                <option value="">Choose a time</option>
+                <option>09:00 AM</option>
+                <option>11:00 AM</option>
+                <option>01:00 PM</option>
+                <option>03:00 PM</option>
+                <option>05:00 PM</option>
+            </select>
+
+            <h2>Booking Method</h2>
+
+            <label class="choice-label">
+                <input type="radio" name="bookingMethod" value="Workshop Visit" checked>
+                I will bring my car to the workshop
+            </label>
+
+            <label class="choice-label">
+                <input type="radio" name="bookingMethod" value="Home Pickup and Delivery">
+                Home Pickup and Delivery
+            </label>
+
+            <div id="pickupDetails" hidden>
+                <h2>Pickup &amp; Delivery Details</h2>
+
+                <label for="pickupAddress">Pickup Address</label>
+                <textarea id="pickupAddress" rows="3"
+                    placeholder="Enter your pickup address"></textarea>
+
+                <label for="pickupInstructions">Pickup Instructions</label>
+                <textarea id="pickupInstructions" rows="3"
+                    placeholder="Any special instructions?"></textarea>
+
+                <label for="returnAddress">Return Address</label>
+                <textarea id="returnAddress" rows="3"
+                    placeholder="Enter return address"></textarea>
+            </div>
+
+            <label for="bookingNotes">Additional Notes</label>
+            <textarea id="bookingNotes" rows="4"
+                placeholder="Tell us anything else about your booking"></textarea>
+
+            <button type="submit" class="button">Submit Booking</button>
+        </form>
+    </section>
+</main>
+
+<footer>
+    <p>© 2026 DetailEase. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

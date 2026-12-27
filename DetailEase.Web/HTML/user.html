@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Portal | DetailEase</title>
+    <link rel="stylesheet" href="../CSS/style.css">
+    <script src="../JavaScript/script.js" defer></script>
+</head>
+<body>
+
+<header class="navbar">
+    <a class="logo" href="index.html">DETAIL<span>EASE</span></a>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="user.html">User Portal</a>
+        <a href="booking.html">Booking</a>
+        <a href="admin.html">Admin</a>
+    </nav>
+    <a class="nav-button" href="booking.html">Book Now</a>
+</header>
+
+<main>
+    <section class="page-hero">
+        <p class="eyebrow">YOUR PERSONAL SPACE</p>
+        <h1>Customer Portal</h1>
+        <p>Register or log in to access your DetailEase experience.</p>
+    </section>
+
+    <section class="section auth-grid">
+        <form id="registerForm" class="form-card">
+            <h2>Create Account</h2>
+
+            <label for="registerName">Full Name</label>
+            <input id="registerName" type="text" placeholder="Enter your name" required>
+
+            <label for="registerEmail">Email Address</label>
+            <input id="registerEmail" type="email" placeholder="Enter your email" required>
+
+            <label for="registerPhone">Phone Number</label>
+            <input id="registerPhone" type="tel" placeholder="Enter your phone number" required>
+
+            <label for="registerPassword">Password</label>
+            <input id="registerPassword" type="password" placeholder="Create a password" required>
+
+            <button type="submit" class="button">Register</button>
+        </form>
+
+        <form id="loginForm" class="form-card">
+            <h2>Welcome Back</h2>
+
+            <label for="loginEmail">Email Address</label>
+            <input id="loginEmail" type="email" placeholder="Enter your email" required>
+
+            <label for="loginPassword">Password</label>
+            <input id="loginPassword" type="password" placeholder="Enter your password" required>
+
+            <button type="submit" class="button">Login</button>
+        </form>
+    </section>
+
+    <section class="section">
+        <h2>Your Customer Features</h2>
+        <div class="feature-grid">
+            <article class="feature-card">
+                <h3>My Profile</h3>
+                <p>View and manage your customer information.</p>
+            </article>
+            <article class="feature-card">
+                <h3>My Bookings</h3>
+                <p>View your appointments and booking status.</p>
+            </article>
+            <article class="feature-card">
+                <h3>My Packages</h3>
+                <p>Keep track of your selected service packages.</p>
+            </article>
+            <article class="feature-card">
+                <h3>My Reviews</h3>
+                <p>Share feedback about services you have received.</p>
+            </article>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p>© 2026 DetailEase. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
